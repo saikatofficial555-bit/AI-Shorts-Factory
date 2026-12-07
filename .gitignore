@@ -1,0 +1,6 @@
+node_modules/
+out/
+work/
+.env
+.DS_Store
+# data/history.json and data/logs are committed by the workflow on purpose

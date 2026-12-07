@@ -1,0 +1,30 @@
+{
+  "name": "ai-shorts-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated Hindi AI story factory for YouTube Shorts and Instagram Reels",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "preview": "node scripts/run.mjs --mode=preview",
+    "publish:live": "node scripts/run.mjs --mode=publish",
+    "studio": "remotion studio src/index.ts",
+    "doctor": "node scripts/doctor.mjs",
+    "auth:youtube": "node scripts/auth-youtube.mjs",
+    "refresh:instagram": "node scripts/refresh-instagram-token.mjs",
+    "selftest": "node scripts/selftest.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.290",
+    "@remotion/cli": "4.0.290",
+    "@remotion/google-fonts": "4.0.290",
+    "@remotion/renderer": "4.0.290",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.290"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

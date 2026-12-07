@@ -1,0 +1,81 @@
+{
+  "channel": {
+    "name": "Kahani Factory",
+    "language": "hi",
+    "targetSecondsMin": 40,
+    "targetSecondsMax": 60,
+    "categories": [
+      "comedy",
+      "business secrets",
+      "psychology",
+      "science",
+      "mystery",
+      "relatable daily life"
+    ]
+  },
+  "gemini": {
+    "models": [
+      "gemini-flash-latest",
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite"
+    ],
+    "temperature": 1.0,
+    "maxStoryAttempts": 3
+  },
+  "elevenlabs": {
+    "modelId": "eleven_v3",
+    "outputFormat": "mp3_44100_128",
+    "stability": 0.4,
+    "similarityBoost": 0.8,
+    "style": 0.45,
+    "speed": 1.0,
+    "fallbackModelIds": [
+      "eleven_multilingual_v2"
+    ]
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "tailSeconds": 0.9,
+    "transitionFrames": 10,
+    "concurrency": 2,
+    "musicVolume": 0.14,
+    "sfxVolume": 0.55
+  },
+  "history": {
+    "similarityThreshold": 0.55,
+    "keepLast": 400
+  },
+  "publish": {
+    "_comment": "SAFETY: nothing is published publicly unless run mode is 'publish' AND enabled is true (or PUBLISH_ENABLED=true).",
+    "enabled": false,
+    "youtube": {
+      "enabled": true,
+      "privacyStatus": "private",
+      "categoryId": "24",
+      "madeForKids": false,
+      "disclosedSyntheticMedia": true
+    },
+    "instagram": {
+      "enabled": true,
+      "shareToFeed": true,
+      "apiVersion": "v21.0"
+    },
+    "slotsIst": [
+      "12:00",
+      "19:00"
+    ],
+    "maxWaitMinutes": 55,
+    "_comment2": "Workflow starts ~30 min early (render takes 8-15 min); the pipeline then waits until the nearest slot in slotsIst before uploading so posts land at 12:00 and 19:00 IST."
+  },
+  "trends": {
+    "geo": "IN",
+    "sources": [
+      "google_trends",
+      "hindi_wikipedia",
+      "hacker_news"
+    ],
+    "maxItems": 25
+  }
+}
