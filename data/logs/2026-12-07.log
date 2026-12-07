@@ -1,0 +1,65 @@
+[2026-12-07 15:22:01 IST] [INFO] [20261207095201] === run 20261207095201 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-07 15:22:02 IST] [INFO] [20261207095201] trends: google_trends -> 10 items
+[2026-12-07 15:22:02 IST] [INFO] [20261207095201] trends: hindi_wikipedia -> 15 items
+[2026-12-07 15:22:02 IST] [INFO] [20261207095201] trends: hacker_news -> 15 items
+[2026-12-07 15:22:02 IST] [INFO] [20261207095201] Gemini story attempt 1/3 (category: science)
+[2026-12-07 15:22:04 IST] [WARN] [20261207095201] gemini:gemini-flash-latest failed (attempt 1/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2026-12-07 15:24:09 IST] [WARN] [20261207095201] gemini:gemini-flash-latest failed (attempt 2/3): This operation was aborted
+[2026-12-07 15:24:24 IST] [WARN] [20261207095201] gemini:gemini-flash-latest failed (attempt 3/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2026-12-07 15:24:24 IST] [WARN] [20261207095201] Gemini model gemini-flash-latest failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high dem
+[2026-12-07 15:24:24 IST] [WARN] [20261207095201] gemini:gemini-2.5-flash failed (attempt 1/3): HTTP 404 from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+[2026-12-07 15:24:24 IST] [WARN] [20261207095201] Gemini model gemini-2.5-flash failed: HTTP 404 from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer 
+[2026-12-07 15:24:24 IST] [WARN] [20261207095201] gemini:gemini-2.5-flash-lite failed (attempt 1/3): HTTP 404 from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+[2026-12-07 15:24:24 IST] [WARN] [20261207095201] Gemini model gemini-2.5-flash-lite failed: HTTP 404 from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash-lite is 
+[2026-12-07 15:24:24 IST] [ERROR] [20261207095201] RUN FAILED: Error: HTTP 404 from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+    at http (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/util.mjs:87:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async generate (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:7:15)
+    at async retry (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/util.mjs:61:14)
+    at async generateWithFallback (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:24:14)
+    at async generateStory (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:89:26)
+    at async main (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/run.mjs:79:15)
