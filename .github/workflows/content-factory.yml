@@ -1,0 +1,108 @@
+name: Content Factory
+
+# Cron is in UTC. The job starts ~30 min BEFORE each slot (rendering takes 8-15 min) and then waits
+# until the slot, so uploads land at 12:00 and 19:00 IST.
+#   06:00 UTC = 11:30 IST  ->  uploads at 12:00 IST
+#   13:00 UTC = 18:30 IST  ->  uploads at 19:00 IST
+on:
+  schedule:
+    - cron: "0 6 * * *"
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = render only (safe).  publish = upload (only works if publishing is enabled)"
+        type: choice
+        options: [preview, publish]
+        default: preview
+      mock:
+        description: "Mock run: sample story + synthetic voice, uses NO API keys (pipeline test)"
+        type: boolean
+        default: false
+      category:
+        description: "Optional category override (comedy, business secrets, psychology, science, mystery, relatable daily life)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # lets the job commit data/history.json (duplicate-prevention memory)
+
+concurrency:
+  group: content-factory
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      # Second safety switch. Repository *variables* (Settings > Secrets and variables > Actions > Variables):
+      PUBLISH_ENABLED: ${{ vars.PUBLISH_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install system libraries for headless Chrome (Remotion)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 \
+            libcairo2 libcups2 fonts-noto-core
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+
+      - name: Decide run mode
+        id: mode
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          VAR_MODE: ${{ vars.PUBLISH_MODE }}
+        run: |
+          MODE="${INPUT_MODE:-$VAR_MODE}"
+          if [ "$MODE" != "publish" ]; then MODE="preview"; fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "Run mode: $MODE"
+
+      - name: Run the factory
+        env:
+          INPUT_MOCK: ${{ github.event.inputs.mock }}
+          INPUT_CATEGORY: ${{ github.event.inputs.category }}
+        run: |
+          ARGS="--mode=${{ steps.mode.outputs.mode }}"
+          if [ "$INPUT_MOCK" = "true" ]; then ARGS="$ARGS --mock"; fi
+          if [ -n "$INPUT_CATEGORY" ]; then node scripts/run.mjs $ARGS "--category=$INPUT_CATEGORY"; else node scripts/run.mjs $ARGS; fi
+
+      - name: Save video + logs as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-and-logs-${{ github.run_id }}
+          path: |
+            out/*.mp4
+            out/*.json
+            data/logs/
+            data/upload-log.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit history (duplicate prevention + upload log)
+        if: always()
+        run: |
+          git config user.name "content-factory-bot"
+          git config user.email "content-factory-bot@users.noreply.github.com"
+          git add data/history.json data/upload-log.jsonl data/logs 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "chore: update content history [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break || sleep 5; done
