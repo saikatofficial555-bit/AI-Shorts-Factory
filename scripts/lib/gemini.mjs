@@ -39,7 +39,7 @@ function buildPrompt({ trends, recentTitles, category, cfg, feedback }) {
   const trendList = trends.map((t, i) => `${i + 1}. [${t.source}] ${t.title}${t.hint ? ` (${t.hint})` : ""}`).join("\n");
   return `You are the head writer of a viral Hindi YouTube Shorts / Instagram Reels channel called "${cfg.channel.name}".
 
-TASK: Write ONE completely original, entertaining short story that takes 40-60 seconds to narrate (about 115-150 Hindi words), split into 8-12 animated cartoon scenes.
+TASK: Write ONE completely original, entertaining short story that takes 40-60 seconds to narrate (about 115-150 Hindi words), split into 12-16 animated cartoon scenes.
 
 TODAY'S PUBLIC TREND SIGNALS (inspiration only - pick a theme/angle loosely connected to ONE of them, or ignore them if none fit):
 ${trendList}
@@ -52,8 +52,9 @@ STORY RULES
 - Scene 1 = a POWERFUL HOOK (a shocking claim or question) in under 15 words. Build suspense, include at least two funny dialogue lines (spoken by characters, in simple everyday Hindi), and finish with an UNEXPECTED but satisfying ending/twist, then a one-line takeaway + follow call-to-action in the final scene.
 - Language: natural spoken Hindi in Devanagari for narration_hi (mix common English words in Devanagari, like "मीटिंग", "कंपनी"). narration_roman is the SAME sentence in Roman Hinglish with EXACTLY the same number of space-separated words (word i of roman = word i of Devanagari). Do not merge or split words differently.
 - narration_hi may contain ElevenLabs v3 audio tags in square brackets, e.g. [excited], [whispers], [laughs], [gasps], [sighs]. Use them sparingly (4-8 total) for cinematic expression. Never put tags in narration_roman.
-- Each scene's narration: 8-20 words. Avoid very long sentences. Use punctuation (। , ? !) for natural pauses.
+- Each scene's narration: 5-13 words. Avoid very long sentences. Use punctuation (। , ? !) for natural pauses.
 - Visuals: vary background across at least 5 different values; vary camera, transition, emotion. Use a popup (object that pops on screen) in about half of the scenes, and a sfx in most scenes. speaker = the character who is talking in that scene (their mouth will lip-sync), or "narrator".
+- Every scene must specify action, second_action, shot and setting_detail. Actions: talk, walk, run, sit, point, hold, type, pay, read, react, jump, think. Shots: wide, medium, close, insert, two_shot. Use action that depicts the actual narrated event, not generic talking. Use insert for a relevant popup object, wide for movement, two_shot for dialogue. Use at least 5 action types. First shot should be a striking close or insert. Keep location continuity when appropriate.
 - 1-3 characters with distinct looks (hex colours).
 - title: catchy, curiosity-driven, max 70 characters. description: 2-3 short lines + CTA. hashtags: 6-10 relevant ones without '#', include Shorts-friendly ones.
 
@@ -81,7 +82,7 @@ export async function generateStory({ trends, history, category, cfg, checkDupli
         temperature: cfg.gemini.temperature,
         responseMimeType: "application/json",
         responseSchema: storySchema,
-        maxOutputTokens: 8192,
+        maxOutputTokens: 16384,
       },
     };
     let text, model;
@@ -98,6 +99,7 @@ export async function generateStory({ trends, history, category, cfg, checkDupli
     try {
       const parsed = JSON.parse(text.replace(/^```json\s*|```\s*$/g, "").trim());
       const story = validateStory(parsed, cfg);
+      if (story.scenes.length < 12) throw new Error("Need 12-16 story shots");
       const dup = checkDuplicate(history, story, cfg.history.similarityThreshold);
       if (dup.duplicate) throw new Error(`too similar to an earlier video ("${dup.with.title_roman || dup.with.title}", similarity ${dup.score.toFixed(2)}). Choose a totally different idea`);
       story.model = model;

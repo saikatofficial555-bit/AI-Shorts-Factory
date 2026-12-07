@@ -1,5 +1,7 @@
 // Story schema, enums, validation and normalisation shared by the pipeline.
 export const BACKGROUNDS = ["office", "home", "street", "school", "night_city", "lab", "forest", "mystery_room", "market", "space", "cafe", "bedroom"];
+export const ACTIONS = ["talk","walk","run","sit","point","hold","type","pay","read","react","jump","think"];
+export const SHOTS = ["wide","medium","close","insert","two_shot"];
 export const EMOTIONS = ["neutral", "happy", "laugh", "shock", "sad", "angry", "thinking", "smug", "scared", "excited"];
 export const CAMERAS = ["zoom_in", "zoom_out", "pan_left", "pan_right", "shake", "tilt", "none"];
 export const TRANSITIONS = ["slide", "wipe", "zoom", "fade", "spin"];
@@ -53,13 +55,17 @@ export const storySchema = {
           emotion: en(EMOTIONS),
           second_emotion: en(EMOTIONS),
           background: en(BACKGROUNDS),
+          action: en(ACTIONS),
+          second_action: en(ACTIONS),
+          shot: en(SHOTS),
+          setting_detail: {type: T.STRING, description: "short Roman Hindi location sign or specific object label, max 24 characters"},
           camera: en(CAMERAS),
           transition: en(TRANSITIONS),
           popup: en(POPUPS),
           popup_label: { type: T.STRING, description: "1-3 word Roman Hinglish label shown with the popup, or empty" },
           sfx: en(SFX),
         },
-        required: ["narration_hi", "narration_roman", "speaker", "character", "emotion", "background", "camera", "transition", "popup", "sfx"],
+        required: ["narration_hi", "narration_roman", "speaker", "character", "emotion", "background", "camera", "transition", "popup", "sfx", "action", "shot", "setting_detail"],
       },
     },
   },
@@ -76,7 +82,7 @@ const hex = (v, d) => (/^#[0-9a-fA-F]{6}$/.test(v || "") ? v : d);
 export function validateStory(raw, cfg) {
   const problems = [];
   const s = JSON.parse(JSON.stringify(raw));
-  if (!Array.isArray(s.scenes) || s.scenes.length < 8 || s.scenes.length > 12) problems.push(`need 8-12 scenes, got ${s.scenes?.length ?? 0}`);
+  if (!Array.isArray(s.scenes) || s.scenes.length < 8 || s.scenes.length > 16) problems.push(`need 8-16 scenes, got ${s.scenes?.length ?? 0}`);
   if (!Array.isArray(s.characters) || s.characters.length < 1 || s.characters.length > 3) problems.push("need 1-3 characters");
   if (problems.length) throw new Error(problems.join("; "));
 
@@ -119,6 +125,10 @@ export function validateStory(raw, cfg) {
       emotion: pick(sc.emotion, EMOTIONS, "neutral"),
       secondEmotion: pick(sc.second_emotion, EMOTIONS, "neutral"),
       background: pick(sc.background, BACKGROUNDS, "street"),
+      action: pick(sc.action, ACTIONS, sc.speaker === "narrator" ? "react" : "talk"),
+      secondAction: pick(sc.second_action, ACTIONS, "react"),
+      shot: pick(sc.shot, SHOTS, ["wide","medium","close","insert"][i%4]),
+      settingDetail: String(sc.setting_detail || "").slice(0,24),
       camera: pick(sc.camera, CAMERAS, "zoom_in"),
       transition: pick(sc.transition, TRANSITIONS, "slide"),
       popup: pick(sc.popup, POPUPS, "none"),

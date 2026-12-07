@@ -45,8 +45,8 @@ const Hair: React.FC<{ style: string; color: string; accent: string }> = ({ styl
 };
 
 export const Character: React.FC<{
-  def: CharacterDef; emotion: string; frame: number; speech: [number, number][]; talking: boolean; width: number; flip: boolean;
-}> = ({ def, emotion, frame, speech, talking, width, flip }) => {
+  def: CharacterDef; emotion: string; frame: number; speech: [number, number][]; talking: boolean; width: number; flip: boolean; action?: string;
+}> = ({ def, emotion, frame, speech, talking, width, flip, action = "talk" }) => {
   const e = E[emotion] || E.neutral;
   const open = mouthOpen(frame, speech, talking, e.open, emotion);
 
@@ -57,7 +57,7 @@ export const Character: React.FC<{
   const tilt = Math.sin(frame / 22) * 2 + (talking ? Math.sin(frame / 5) * 1.6 : 0) + (emotion === "thinking" ? 5 : 0);
 
   // arms
-  const lift = emotion === "shock" || emotion === "scared" ? 170 : emotion === "excited" ? 90 + 70 * Math.abs(Math.sin(frame / 6)) : talking ? 25 + 25 * Math.abs(Math.sin(frame / 7)) : 0;
+  const lift = action === "point" ? 135 : action === "hold" || action === "read" || action === "pay" || action === "type" ? 75 : emotion === "shock" || emotion === "scared" ? 170 : emotion === "excited" ? 90 + 70 * Math.abs(Math.sin(frame / 6)) : talking ? 25 + 25 * Math.abs(Math.sin(frame / 7)) : 0;
   const w = 46 * e.mouthW, s = e.smile, cy = 300, h = open * 48;
   const up = cy + 22 * s;
   const mouth = `M ${-w} ${cy - 10 * s} Q 0 ${up} ${w} ${cy - 10 * s} Q 0 ${up + 2 * h + (s > 0 ? 8 * s : 0)} ${-w} ${cy - 10 * s} Z`;
@@ -65,9 +65,19 @@ export const Character: React.FC<{
   const pupilR = 13 * e.pupil;
   const skinShade = "rgba(0,0,0,0.12)";
 
+  const moving = action === "walk" || action === "run";
+  const stride = moving ? Math.sin(frame * (action === "run" ? .38 : .22)) * (action === "run" ? 40 : 25) : 0;
+  const seated = action === "sit" || action === "type";
   return (
-    <svg viewBox="0 0 400 560" width={width} height={(width * 560) / 400} style={{ overflow: "visible", transform: flip ? "scaleX(-1)" : undefined }}>
-      <g transform={`translate(${shiverX} ${bob * 0.5})`}>
+    <svg viewBox="0 0 400 790" width={width} height={(width * 790) / 400} style={{ overflow: "visible", transform: flip ? "scaleX(-1)" : undefined }}>
+      <ellipse cx="200" cy="765" rx="126" ry="17" fill="#101827" opacity=".24"/>
+      {seated && <g stroke="#222638" strokeWidth="7"><rect x="85" y="565" width="230" height="36" rx="12" fill="#ae744a"/><path d="M100 600V755 M300 600V755"/></g>}
+      <g transform={`translate(${shiverX} ${bob * 0.5 - (moving ? Math.abs(stride)*.45 : action === "jump" ? Math.abs(Math.sin(frame*.14))*75 : 0)})`} stroke="#252238" strokeWidth="5" strokeLinejoin="round">
+        {[0,1].map(i => <g key={i} transform={`rotate(${i ? stride : -stride} ${i?250:150} 550)`}>
+          <path d={seated ? `M${i?220:120} 545 h65 l55 95 -35 75 h-55 l20 -70 -50 -35Z` : `M${i?220:120} 545 h65 l-5 178 h-55Z`} fill="#34445d"/>
+          <path d={`M${i?220:120} 720 h65 l24 23 q8 17 -14 18 h-76Z`} fill="#352c30"/>
+          <path d={`M${i?225:125} 747 h73`} stroke="#e2d8cb" strokeWidth="6"/>
+        </g>)}
         {/* arms */}
         <g>
           <line x1={92} y1={450} x2={40} y2={520 - lift} stroke={def.shirtColor} strokeWidth={46} strokeLinecap="round" />
@@ -83,8 +93,11 @@ export const Character: React.FC<{
         {def.accessory === "tie" ? <path d="M 188 404 L 212 404 L 220 500 L 200 520 L 180 500 Z" fill="#c0392b" /> : null}
         <path d="M 168 400 L 200 440 L 232 400" stroke="rgba(255,255,255,0.7)" strokeWidth={8} fill="none" strokeLinejoin="round" />
 
+        <path d="M200 441V552 M90 540H310" stroke="#252238" opacity=".35" fill="none"/>
+        <rect x="245" y="459" width="43" height="38" rx="5" fill="none" stroke="#252238" opacity=".5"/>
+        {[460,490,520].map(y=><circle key={y} cx="200" cy={y} r="4" fill="#f3d7aa"/>)}
         {/* head */}
-        <g transform={`translate(0 ${bob}) rotate(${tilt} 200 340)`}>
+        <g strokeWidth="2.5" transform={`translate(0 ${bob}) rotate(${tilt} 200 340)`}>
           <circle cx={88} cy={218} r={21} fill={def.skin} />
           <circle cx={312} cy={218} r={21} fill={def.skin} />
           <ellipse cx={200} cy={212} rx={112} ry={124} fill={def.skin} />

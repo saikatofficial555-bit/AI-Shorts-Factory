@@ -4,6 +4,7 @@ export type SceneDef = {
   index: number; startFrame: number; durationFrames: number;
   background: string; character: string; secondCharacter: string;
   emotion: string; secondEmotion: string; speaker: string;
+  action?: string; secondAction?: string; shot?: string; settingDetail?: string;
   camera: string; transition: string; popup: string; popupLabel: string; popupAt: number;
   speech: [number, number][];
 };
