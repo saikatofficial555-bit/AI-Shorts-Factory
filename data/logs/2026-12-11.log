@@ -1,0 +1,29 @@
+[2026-12-11 13:03:39 IST] [INFO] [20261211073339] === run 20261211073339 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-11 13:03:39 IST] [INFO] [20261211073339] trends: google_trends -> 10 items
+[2026-12-11 13:03:39 IST] [INFO] [20261211073339] trends: hindi_wikipedia -> 15 items
+[2026-12-11 13:03:39 IST] [INFO] [20261211073339] trends: hacker_news -> 15 items
+[2026-12-11 13:03:39 IST] [INFO] [20261211073339] Gemini story attempt 1/3 (category: science)
+[2026-12-11 13:03:45 IST] [WARN] [20261211073339] Story rejected: use at least 4 different backgrounds
+[2026-12-11 13:03:48 IST] [INFO] [20261211073339] Gemini story attempt 2/3 (category: science)
+[2026-12-11 13:03:55 IST] [WARN] [20261211073339] Story rejected: Need 12-16 story shots
+[2026-12-11 13:03:58 IST] [INFO] [20261211073339] Gemini story attempt 3/3 (category: science)
+[2026-12-11 13:04:05 IST] [INFO] [20261211073339] Story: "AI ne chhupayi aisi baat ki scientists bhi darr gaye!" [science] 13 scenes, 136 words, model=gemini-3.5-flash-lite
+[2026-12-11 13:04:20 IST] [INFO] [20261211073339] ElevenLabs ok (eleven_v3): 926658 bytes, ~57.9s, aligned words: 136
+[2026-12-11 13:04:20 IST] [INFO] [20261211073339] Narration length: 57.9s (target 40-60s)
+[2026-12-11 13:04:21 IST] [INFO] [20261211073339] Bundling Remotion project…
+[2026-12-11 13:04:27 IST] [INFO] [20261211073339] Rendering 1080x1920 @ 30fps, 1765 frames (58.8s)
+[2026-12-11 13:04:27 IST] [INFO] [20261211073339] render 0%
+[2026-12-11 13:04:45 IST] [INFO] [20261211073339] render 10%
+[2026-12-11 13:05:01 IST] [INFO] [20261211073339] render 20%
+[2026-12-11 13:05:19 IST] [INFO] [20261211073339] render 30%
+[2026-12-11 13:05:36 IST] [INFO] [20261211073339] render 40%
+[2026-12-11 13:05:52 IST] [INFO] [20261211073339] render 50%
+[2026-12-11 13:06:09 IST] [INFO] [20261211073339] render 60%
+[2026-12-11 13:06:25 IST] [INFO] [20261211073339] render 70%
+[2026-12-11 13:06:42 IST] [INFO] [20261211073339] render 80%
+[2026-12-11 13:06:59 IST] [INFO] [20261211073339] render 90%
+[2026-12-11 13:07:11 IST] [INFO] [20261211073339] render 100%
+[2026-12-11 13:07:11 IST] [INFO] [20261211073339] Render finished: /home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/out/20261211073339-ai-ne-chhupayi-aisi-baat-ki-scientists-b.mp4 (30.1 MB)
+[2026-12-11 13:07:11 IST] [INFO] [20261211073339] YouTube title: AI ne chhupayi aisi baat ki scientists bhi darr gaye! #Shorts
+[2026-12-11 13:07:11 IST] [INFO] [20261211073339] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
+[2026-12-11 13:07:11 IST] [INFO] [20261211073339] === done
