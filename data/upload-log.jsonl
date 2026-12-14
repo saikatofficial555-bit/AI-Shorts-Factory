@@ -15,3 +15,4 @@
 {"at":"2026-12-12T14:28:20.469Z","runId":"20261212142559","platform":"all","status":"skipped-preview","reason":"mode is \"preview\" (needs \"publish\")","title":"Gym Ka Asli Secret Jo Trainer Bhi Nahi Batayega!"}
 {"at":"2026-12-13T07:49:38.735Z","runId":"20261213074729","platform":"all","status":"skipped-preview","reason":"mode is \"preview\" (needs \"publish\")","title":"Aapki yeh ek galti aapko hamesha bewakoof sabit karti hai!"}
 {"at":"2026-12-13T14:30:34.334Z","runId":"20261213142652","platform":"all","status":"skipped-preview","reason":"mode is \"preview\" (needs \"publish\")","title":"Aapko hamesha duplicate item kyon pasand aata hai?"}
+{"at":"2026-12-14T08:01:05.288Z","runId":"20261214080019","platform":"pipeline","status":"failed","error":"Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: use at least 4 different backgrounds"}
