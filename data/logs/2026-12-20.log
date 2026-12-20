@@ -1,0 +1,27 @@
+[2026-12-20 12:07:49 IST] [INFO] [20261220063749] === run 20261220063749 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-20 12:07:49 IST] [INFO] [20261220063749] trends: google_trends -> 10 items
+[2026-12-20 12:07:49 IST] [WARN] [20261220063749] wikipedia failed (attempt 1/2): HTTP 429 from https://wikimedia.org/api/rest_v1/metrics/pageviews/top/hi.wikipedia/all-access/2026/12/18: You are making too many requests to the API.
+Please follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.
+If you are unsure how to get the access you need, contact bot-traffic@wikimedia.org.
+
+request-id: 7277289b-9a7a-4b62-83bf-ca5fe7293458
+[2026-12-20 12:07:51 IST] [WARN] [20261220063749] wikipedia failed (attempt 2/2): HTTP 429 from https://wikimedia.org/api/rest_v1/metrics/pageviews/top/hi.wikipedia/all-access/2026/12/18: You are making too many requests to the API.
+Please follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.
+If you are unsure how to get the access you need, contact bot-traffic@wikimedia.org.
+
+request-id: bcec6b33-4f61-4c72-83e4-af6ef7bd0354
+[2026-12-20 12:07:51 IST] [WARN] [20261220063749] trends: hindi_wikipedia unavailable (HTTP 429 from https://wikimedia.org/api/rest_v1/metrics/pageviews/top/hi.wikipedia/all-access/2026/12/18: You are making too many requests to the API.
+Please follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.
+If you are unsure how to get the access you need, contact bot-traffic@wikimedia.org.
+
+request-id: bcec6b33-4f61-4c72-83e4-af6ef7bd0354)
+[2026-12-20 12:07:51 IST] [INFO] [20261220063749] trends: hacker_news -> 15 items
+[2026-12-20 12:07:51 IST] [INFO] [20261220063749] Gemini story attempt 1/3 (category: relatable daily life)
+[2026-12-20 12:07:58 IST] [WARN] [20261220063749] Story rejected: Need 12-16 story shots
+[2026-12-20 12:08:01 IST] [INFO] [20261220063749] Gemini story attempt 2/3 (category: relatable daily life)
+[2026-12-20 12:08:08 IST] [WARN] [20261220063749] Story rejected: use at least 4 different backgrounds
+[2026-12-20 12:08:11 IST] [INFO] [20261220063749] Gemini story attempt 3/3 (category: relatable daily life)
+[2026-12-20 12:08:18 IST] [WARN] [20261220063749] Story rejected: total narration is 63 Hindi words; target 88-174 (about 40-60 seconds); use at least 4 different backgrounds
+[2026-12-20 12:08:21 IST] [ERROR] [20261220063749] RUN FAILED: Error: Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: total narration is 63 Hindi words; target 88-174 (about 40-60 seconds); use at least 4 different backgrounds
+    at generateStory (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:113:9)
+    at async main (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/run.mjs:79:15)
