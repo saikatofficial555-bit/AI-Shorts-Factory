@@ -29,3 +29,4 @@
 {"at":"2026-12-19T13:39:29.623Z","runId":"20261219133711","platform":"all","status":"skipped-preview","reason":"mode is \"preview\" (needs \"publish\")","title":"Jab aapko sabse zyada wahi chahiye jo mana ho!"}
 {"at":"2026-12-20T06:38:21.778Z","runId":"20261220063749","platform":"pipeline","status":"failed","error":"Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: total narration is 63 Hindi words; target 88-174 (about 40-60 seconds); use at least 4 different backgrounds"}
 {"at":"2026-12-20T13:51:54.971Z","runId":"20261220134939","platform":"all","status":"skipped-preview","reason":"mode is \"preview\" (needs \"publish\")","title":"Purane Ghar Ki Deewar Ke Peeche Kya Tha?"}
+{"at":"2026-12-21T07:03:34.456Z","runId":"20261221070302","platform":"pipeline","status":"failed","error":"Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: use at least 4 different backgrounds"}
