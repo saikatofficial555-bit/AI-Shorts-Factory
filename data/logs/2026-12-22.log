@@ -25,3 +25,30 @@
 [2026-12-22 12:21:54 IST] [INFO] [20261222064927] YouTube title: Kahin aapka twin doosri duniya mein toh nahi? #Shorts
 [2026-12-22 12:21:54 IST] [INFO] [20261222064927] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
 [2026-12-22 12:21:54 IST] [INFO] [20261222064927] === done
+[2026-12-22 19:27:08 IST] [INFO] [20261222135708] === run 20261222135708 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-22 19:27:09 IST] [INFO] [20261222135708] trends: google_trends -> 10 items
+[2026-12-22 19:27:09 IST] [INFO] [20261222135708] trends: hindi_wikipedia -> 15 items
+[2026-12-22 19:27:09 IST] [INFO] [20261222135708] trends: hacker_news -> 15 items
+[2026-12-22 19:27:09 IST] [INFO] [20261222135708] Gemini story attempt 1/3 (category: science)
+[2026-12-22 19:27:23 IST] [WARN] [20261222135708] Story rejected: use at least 4 different backgrounds
+[2026-12-22 19:27:26 IST] [INFO] [20261222135708] Gemini story attempt 2/3 (category: science)
+[2026-12-22 19:27:39 IST] [INFO] [20261222135708] Story: "Kahin aapka shadow doosri duniya mein zinda hai?" [science] 13 scenes, 132 words, model=gemini-3.5-flash-lite
+[2026-12-22 19:27:56 IST] [INFO] [20261222135708] ElevenLabs ok (eleven_v3): 824258 bytes, ~51.5s, aligned words: 132
+[2026-12-22 19:27:56 IST] [INFO] [20261222135708] Narration length: 51.5s (target 40-60s)
+[2026-12-22 19:27:57 IST] [INFO] [20261222135708] Bundling Remotion project…
+[2026-12-22 19:28:01 IST] [INFO] [20261222135708] Rendering 1080x1920 @ 30fps, 1573 frames (52.4s)
+[2026-12-22 19:28:02 IST] [INFO] [20261222135708] render 0%
+[2026-12-22 19:28:15 IST] [INFO] [20261222135708] render 10%
+[2026-12-22 19:28:27 IST] [INFO] [20261222135708] render 20%
+[2026-12-22 19:28:40 IST] [INFO] [20261222135708] render 30%
+[2026-12-22 19:28:52 IST] [INFO] [20261222135708] render 40%
+[2026-12-22 19:29:04 IST] [INFO] [20261222135708] render 50%
+[2026-12-22 19:29:18 IST] [INFO] [20261222135708] render 60%
+[2026-12-22 19:29:30 IST] [INFO] [20261222135708] render 70%
+[2026-12-22 19:29:42 IST] [INFO] [20261222135708] render 80%
+[2026-12-22 19:29:55 IST] [INFO] [20261222135708] render 90%
+[2026-12-22 19:30:03 IST] [INFO] [20261222135708] render 100%
+[2026-12-22 19:30:03 IST] [INFO] [20261222135708] Render finished: /home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/out/20261222135708-kahin-aapka-shadow-doosri-duniya-mein-zi.mp4 (31.9 MB)
+[2026-12-22 19:30:03 IST] [INFO] [20261222135708] YouTube title: Kahin aapka shadow doosri duniya mein zinda hai? #Shorts
+[2026-12-22 19:30:03 IST] [INFO] [20261222135708] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
+[2026-12-22 19:30:03 IST] [INFO] [20261222135708] === done
