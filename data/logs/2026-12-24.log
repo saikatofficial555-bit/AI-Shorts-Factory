@@ -23,3 +23,24 @@
 [2026-12-24 12:21:46 IST] [INFO] [20261224064930] YouTube title: Jab koi mana kare toh wahi kyon karna hai? #Shorts
 [2026-12-24 12:21:46 IST] [INFO] [20261224064930] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
 [2026-12-24 12:21:46 IST] [INFO] [20261224064930] === done
+[2026-12-24 19:26:20 IST] [INFO] [20261224135620] === run 20261224135620 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-24 19:26:20 IST] [INFO] [20261224135620] trends: google_trends -> 10 items
+[2026-12-24 19:26:20 IST] [INFO] [20261224135620] trends: hindi_wikipedia -> 15 items
+[2026-12-24 19:26:20 IST] [INFO] [20261224135620] trends: hacker_news -> 15 items
+[2026-12-24 19:26:20 IST] [INFO] [20261224135620] Gemini story attempt 1/3 (category: business secrets)
+[2026-12-24 19:26:27 IST] [WARN] [20261224135620] Story rejected: use at least 4 different backgrounds
+[2026-12-24 19:26:30 IST] [INFO] [20261224135620] Gemini story attempt 2/3 (category: business secrets)
+[2026-12-24 19:26:32 IST] [WARN] [20261224135620] gemini:gemini-3.5-flash-lite failed (attempt 1/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2026-12-24 19:26:43 IST] [WARN] [20261224135620] Story rejected: Need 12-16 story shots
+[2026-12-24 19:26:46 IST] [INFO] [20261224135620] Gemini story attempt 3/3 (category: business secrets)
+[2026-12-24 19:26:52 IST] [WARN] [20261224135620] Story rejected: use at least 4 different backgrounds
+[2026-12-24 19:26:55 IST] [ERROR] [20261224135620] RUN FAILED: Error: Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: use at least 4 different backgrounds
+    at generateStory (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:113:9)
+    at async main (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/run.mjs:79:15)
