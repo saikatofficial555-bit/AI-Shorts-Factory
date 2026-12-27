@@ -25,3 +25,16 @@
 [2026-12-27 12:12:26 IST] [INFO] [20261227063917] YouTube title: Jab Raat Ko Office Mein Samosa Gayab Ho Gaya! #Shorts
 [2026-12-27 12:12:26 IST] [INFO] [20261227063917] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
 [2026-12-27 12:12:26 IST] [INFO] [20261227063917] === done
+[2026-12-27 19:13:14 IST] [INFO] [20261227134314] === run 20261227134314 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-27 19:13:14 IST] [INFO] [20261227134314] trends: google_trends -> 10 items
+[2026-12-27 19:13:14 IST] [INFO] [20261227134314] trends: hindi_wikipedia -> 15 items
+[2026-12-27 19:13:15 IST] [INFO] [20261227134314] trends: hacker_news -> 15 items
+[2026-12-27 19:13:15 IST] [INFO] [20261227134314] Gemini story attempt 1/3 (category: relatable daily life)
+[2026-12-27 19:13:23 IST] [WARN] [20261227134314] Story rejected: use at least 4 different backgrounds
+[2026-12-27 19:13:26 IST] [INFO] [20261227134314] Gemini story attempt 2/3 (category: relatable daily life)
+[2026-12-27 19:13:33 IST] [WARN] [20261227134314] Story rejected: Need 12-16 story shots
+[2026-12-27 19:13:36 IST] [INFO] [20261227134314] Gemini story attempt 3/3 (category: relatable daily life)
+[2026-12-27 19:13:45 IST] [WARN] [20261227134314] Story rejected: use at least 4 different backgrounds
+[2026-12-27 19:13:48 IST] [ERROR] [20261227134314] RUN FAILED: Error: Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: use at least 4 different backgrounds
+    at generateStory (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:113:9)
+    at async main (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/run.mjs:79:15)
