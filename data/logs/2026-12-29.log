@@ -33,3 +33,54 @@
 [2026-12-29 12:37:28 IST] [INFO] [20261229070516] YouTube title: Chote dukan wale kaise bechte hain mehenga maal? #Shorts
 [2026-12-29 12:37:28 IST] [INFO] [20261229070516] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
 [2026-12-29 12:37:28 IST] [INFO] [20261229070516] === done
+[2026-12-29 19:26:44 IST] [INFO] [20261229135644] === run 20261229135644 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-29 19:26:44 IST] [INFO] [20261229135644] trends: google_trends -> 10 items
+[2026-12-29 19:26:44 IST] [INFO] [20261229135644] trends: hindi_wikipedia -> 15 items
+[2026-12-29 19:26:45 IST] [INFO] [20261229135644] trends: hacker_news -> 15 items
+[2026-12-29 19:26:45 IST] [INFO] [20261229135644] Gemini story attempt 1/3 (category: mystery)
+[2026-12-29 19:26:51 IST] [WARN] [20261229135644] gemini:gemini-3.5-flash-lite failed (attempt 1/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2026-12-29 19:27:06 IST] [WARN] [20261229135644] Story rejected: use at least 4 different backgrounds
+[2026-12-29 19:27:09 IST] [INFO] [20261229135644] Gemini story attempt 2/3 (category: mystery)
+[2026-12-29 19:27:13 IST] [WARN] [20261229135644] gemini:gemini-3.5-flash-lite failed (attempt 1/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2026-12-29 19:28:37 IST] [WARN] [20261229135644] gemini:gemini-3.5-flash-lite failed (attempt 2/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2026-12-29 19:28:53 IST] [INFO] [20261229135644] Story: "Raat ko 2 baje taale ki chabi kahan gayab hoti hai?" [mystery] 14 scenes, 108 words, model=gemini-3.5-flash-lite
+[2026-12-29 19:29:12 IST] [INFO] [20261229135644] ElevenLabs ok (eleven_v3): 735651 bytes, ~46.0s, aligned words: 108
+[2026-12-29 19:29:12 IST] [INFO] [20261229135644] Narration length: 46.0s (target 40-60s)
+[2026-12-29 19:29:12 IST] [INFO] [20261229135644] Bundling Remotion project…
+[2026-12-29 19:29:17 IST] [INFO] [20261229135644] Rendering 1080x1920 @ 30fps, 1407 frames (46.9s)
+[2026-12-29 19:29:17 IST] [INFO] [20261229135644] render 0%
+[2026-12-29 19:29:28 IST] [INFO] [20261229135644] render 10%
+[2026-12-29 19:29:37 IST] [INFO] [20261229135644] render 20%
+[2026-12-29 19:29:47 IST] [INFO] [20261229135644] render 30%
+[2026-12-29 19:29:56 IST] [INFO] [20261229135644] render 40%
+[2026-12-29 19:30:06 IST] [INFO] [20261229135644] render 50%
+[2026-12-29 19:30:16 IST] [INFO] [20261229135644] render 60%
+[2026-12-29 19:30:26 IST] [INFO] [20261229135644] render 70%
+[2026-12-29 19:30:36 IST] [INFO] [20261229135644] render 80%
+[2026-12-29 19:30:44 IST] [INFO] [20261229135644] render 90%
+[2026-12-29 19:30:50 IST] [INFO] [20261229135644] render 100%
+[2026-12-29 19:30:50 IST] [INFO] [20261229135644] Render finished: /home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/out/20261229135644-raat-ko-2-baje-taale-ki-chabi-kahan-gaya.mp4 (22.8 MB)
+[2026-12-29 19:30:50 IST] [INFO] [20261229135644] YouTube title: Raat ko 2 baje taale ki chabi kahan gayab hoti hai? #Shorts
+[2026-12-29 19:30:50 IST] [INFO] [20261229135644] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
+[2026-12-29 19:30:50 IST] [INFO] [20261229135644] === done
