@@ -23,3 +23,16 @@
 [2026-12-31 12:26:14 IST] [INFO] [20261231065331] YouTube title: Kahin hum sach mein ek computer game ke andar hain? #Shorts
 [2026-12-31 12:26:14 IST] [INFO] [20261231065331] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
 [2026-12-31 12:26:14 IST] [INFO] [20261231065331] === done
+[2026-12-31 19:25:58 IST] [INFO] [20261231135558] === run 20261231135558 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2026-12-31 19:25:59 IST] [INFO] [20261231135558] trends: google_trends -> 10 items
+[2026-12-31 19:25:59 IST] [INFO] [20261231135558] trends: hindi_wikipedia -> 15 items
+[2026-12-31 19:25:59 IST] [INFO] [20261231135558] trends: hacker_news -> 15 items
+[2026-12-31 19:25:59 IST] [INFO] [20261231135558] Gemini story attempt 1/3 (category: comedy)
+[2026-12-31 19:26:04 IST] [WARN] [20261231135558] Story rejected: use at least 4 different backgrounds
+[2026-12-31 19:26:07 IST] [INFO] [20261231135558] Gemini story attempt 2/3 (category: comedy)
+[2026-12-31 19:26:11 IST] [WARN] [20261231135558] Story rejected: Need 12-16 story shots
+[2026-12-31 19:26:14 IST] [INFO] [20261231135558] Gemini story attempt 3/3 (category: comedy)
+[2026-12-31 19:26:20 IST] [WARN] [20261231135558] Story rejected: use at least 4 different backgrounds
+[2026-12-31 19:26:23 IST] [ERROR] [20261231135558] RUN FAILED: Error: Could not obtain a valid, non-duplicate story after 3 attempts. Last problem: use at least 4 different backgrounds
+    at generateStory (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/lib/gemini.mjs:113:9)
+    at async main (file:///home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/scripts/run.mjs:79:15)
