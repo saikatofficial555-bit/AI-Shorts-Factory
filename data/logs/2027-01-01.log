@@ -1,0 +1,27 @@
+[2027-01-01 12:26:07 IST] [INFO] [20270101065607] === run 20270101065607 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2027-01-01 12:26:07 IST] [INFO] [20270101065607] trends: google_trends -> 10 items
+[2027-01-01 12:26:07 IST] [INFO] [20270101065607] trends: hindi_wikipedia -> 15 items
+[2027-01-01 12:26:07 IST] [INFO] [20270101065607] trends: hacker_news -> 15 items
+[2027-01-01 12:26:07 IST] [INFO] [20270101065607] Gemini story attempt 1/3 (category: comedy)
+[2027-01-01 12:26:14 IST] [WARN] [20270101065607] Story rejected: use at least 4 different backgrounds
+[2027-01-01 12:26:17 IST] [INFO] [20270101065607] Gemini story attempt 2/3 (category: comedy)
+[2027-01-01 12:26:22 IST] [INFO] [20270101065607] Story: "Jab Boss Ne Manga Idea Aur Employee Ne Diya Shock!" [comedy] 13 scenes, 98 words, model=gemini-3.5-flash-lite
+[2027-01-01 12:26:33 IST] [INFO] [20270101065607] ElevenLabs ok (eleven_v3): 651223 bytes, ~40.7s, aligned words: 98
+[2027-01-01 12:26:33 IST] [INFO] [20270101065607] Narration length: 40.7s (target 40-60s)
+[2027-01-01 12:26:34 IST] [INFO] [20270101065607] Bundling Remotion project…
+[2027-01-01 12:26:40 IST] [INFO] [20270101065607] Rendering 1080x1920 @ 30fps, 1249 frames (41.6s)
+[2027-01-01 12:27:00 IST] [INFO] [20270101065607] render 0%
+[2027-01-01 12:27:13 IST] [INFO] [20270101065607] render 10%
+[2027-01-01 12:27:27 IST] [INFO] [20270101065607] render 20%
+[2027-01-01 12:27:38 IST] [INFO] [20270101065607] render 30%
+[2027-01-01 12:27:51 IST] [INFO] [20270101065607] render 40%
+[2027-01-01 12:28:02 IST] [INFO] [20270101065607] render 50%
+[2027-01-01 12:28:15 IST] [INFO] [20270101065607] render 60%
+[2027-01-01 12:28:26 IST] [INFO] [20270101065607] render 70%
+[2027-01-01 12:28:39 IST] [INFO] [20270101065607] render 80%
+[2027-01-01 12:28:50 IST] [INFO] [20270101065607] render 90%
+[2027-01-01 12:28:58 IST] [INFO] [20270101065607] render 100%
+[2027-01-01 12:28:58 IST] [INFO] [20270101065607] Render finished: /home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/out/20270101065607-jab-boss-ne-manga-idea-aur-employee-ne-d.mp4 (22.7 MB)
+[2027-01-01 12:28:58 IST] [INFO] [20270101065607] YouTube title: Jab Boss Ne Manga Idea Aur Employee Ne Diya Shock! #Shorts
+[2027-01-01 12:28:58 IST] [INFO] [20270101065607] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
+[2027-01-01 12:28:58 IST] [INFO] [20270101065607] === done
