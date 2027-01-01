@@ -25,3 +25,36 @@
 [2027-01-01 12:28:58 IST] [INFO] [20270101065607] YouTube title: Jab Boss Ne Manga Idea Aur Employee Ne Diya Shock! #Shorts
 [2027-01-01 12:28:58 IST] [INFO] [20270101065607] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
 [2027-01-01 12:28:58 IST] [INFO] [20270101065607] === done
+[2027-01-01 19:23:19 IST] [INFO] [20270101135319] === run 20270101135319 | mode=preview | publishing OFF - mode is "preview" (needs "publish")
+[2027-01-01 19:23:20 IST] [INFO] [20270101135319] trends: google_trends -> 10 items
+[2027-01-01 19:23:20 IST] [INFO] [20270101135319] trends: hindi_wikipedia -> 15 items
+[2027-01-01 19:23:20 IST] [INFO] [20270101135319] trends: hacker_news -> 15 items
+[2027-01-01 19:23:20 IST] [INFO] [20270101135319] Gemini story attempt 1/3 (category: science)
+[2027-01-01 19:23:21 IST] [WARN] [20270101135319] gemini:gemini-3.5-flash-lite failed (attempt 1/3): HTTP 503 from https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+[2027-01-01 19:23:32 IST] [INFO] [20270101135319] Story: "Kahin aapka ek aur clone doosri duniya mein zinda hai?" [science] 12 scenes, 125 words, model=gemini-3.5-flash-lite
+[2027-01-01 19:23:47 IST] [INFO] [20270101135319] ElevenLabs ok (eleven_v3): 779118 bytes, ~48.7s, aligned words: 125
+[2027-01-01 19:23:47 IST] [INFO] [20270101135319] Narration length: 48.8s (target 40-60s)
+[2027-01-01 19:23:48 IST] [INFO] [20270101135319] Bundling Remotion project…
+[2027-01-01 19:23:53 IST] [INFO] [20270101135319] Rendering 1080x1920 @ 30fps, 1492 frames (49.7s)
+[2027-01-01 19:23:54 IST] [INFO] [20270101135319] render 0%
+[2027-01-01 19:24:10 IST] [INFO] [20270101135319] render 10%
+[2027-01-01 19:24:24 IST] [INFO] [20270101135319] render 20%
+[2027-01-01 19:24:40 IST] [INFO] [20270101135319] render 30%
+[2027-01-01 19:24:53 IST] [INFO] [20270101135319] render 40%
+[2027-01-01 19:25:08 IST] [INFO] [20270101135319] render 50%
+[2027-01-01 19:25:23 IST] [INFO] [20270101135319] render 60%
+[2027-01-01 19:25:38 IST] [INFO] [20270101135319] render 70%
+[2027-01-01 19:25:52 IST] [INFO] [20270101135319] render 80%
+[2027-01-01 19:26:07 IST] [INFO] [20270101135319] render 90%
+[2027-01-01 19:26:18 IST] [INFO] [20270101135319] render 100%
+[2027-01-01 19:26:18 IST] [INFO] [20270101135319] Render finished: /home/runner/work/AI-Shorts-Factory/AI-Shorts-Factory/out/20270101135319-kahin-aapka-ek-aur-clone-doosri-duniya-m.mp4 (27.2 MB)
+[2027-01-01 19:26:18 IST] [INFO] [20270101135319] YouTube title: Kahin aapka ek aur clone doosri duniya mein zinda hai? #Shorts
+[2027-01-01 19:26:18 IST] [INFO] [20270101135319] PREVIEW ONLY - not uploading (mode is "preview" (needs "publish")). Download the MP4 from the workflow artifact or ./out.
+[2027-01-01 19:26:18 IST] [INFO] [20270101135319] === done
